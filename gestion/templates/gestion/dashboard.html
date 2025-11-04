@@ -1,0 +1,44 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Dashboard - ONG Voluntarios{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Dashboard</h1>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Últimos voluntarios</span>
+        <a href="{% url 'gestion:voluntario_create' %}" class="btn btn-sm btn-primary">Nuevo</a>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for v in voluntarios %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ v.nombre }} <small class="text-muted">({{ v.email }})</small></span>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'gestion:voluntario_update' v.pk %}">Editar</a>
+          </li>
+        {% empty %}
+          <li class="list-group-item">No hay voluntarios.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Próximos eventos</span>
+        <a href="{% url 'gestion:evento_create' %}" class="btn btn-sm btn-primary">Nuevo</a>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for e in eventos %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ e.titulo }} <small class="text-muted">({{ e.fecha }})</small></span>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'gestion:evento_update' e.pk %}">Editar</a>
+          </li>
+        {% empty %}
+          <li class="list-group-item">No hay eventos.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
