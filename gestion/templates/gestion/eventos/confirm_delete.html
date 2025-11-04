@@ -3,9 +3,17 @@
 {% block content %}
 <h1 class="h4">Confirmar eliminación</h1>
 <p>¿Eliminar <strong>{{ obj }}</strong> definitivamente?</p>
+
 <form method="post">
-  {% csrf_token %}
-  <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-  <a href="{% url 'gestion:evento_list' %}" class="btn btn-secondary">Cancelar</a>
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'gestion:evento_list' %}" class="btn btn-secondary">Cancelar</a>
+    
 </form>
+<hr>
+<div class="alert alert-warning d-flex align-items-center" role="alert">
+  <div>
+    Esta acción es <strong>irreversible</strong>. ¿Seguro que deseas eliminar <strong>{{ obj }}</strong>?
+  </div>
+</div>
 {% endblock %}

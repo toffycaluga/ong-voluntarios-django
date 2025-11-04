@@ -2,16 +2,39 @@
 {% block title %}{{ titulo }}{% endblock %}
 {% block content %}
 <h1 class="h3 mb-3">{{ titulo }}</h1>
-<div class="card">
+
+<div class="card shadow-sm">
   <div class="card-body">
-    <form method="post" novalidate>
+    <form method="post" novalidate class="needs-validation">
       {% csrf_token %}
-      {{ form.as_p }}
-      <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Guardar</button>
-        <a href="{% url 'gestion:evento_list' %}" class="btn btn-secondary">Cancelar</a>
+
+      <div class="row">
+        <div class="col-lg-7">
+          {% include 'gestion/includes/form_fields.html' with form=form %}
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 pt-2 sticky-bottom bg-white border-top" style="z-index:1;">
+        <button type="submit" class="btn btn-primary px-4">Guardar</button>
+        <a href="{% url 'gestion:evento_list' %}" class="btn btn-outline-secondary">Cancelar</a>
       </div>
     </form>
   </div>
 </div>
+
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
 {% endblock %}
